@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: chat-app-postgres
+    environment:
+      POSTGRES_DB: auth_service
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Rohan12$
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - chat-app-network
+
+  auth-service:
+    build:
+      context: ./AuthService
+      dockerfile: Dockerfile
+    container_name: chat-app-auth-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/auth_service
+      DB_USERNAME: postgres
+      DB_PASSWORD: Rohan12$
+      JWT_SECRET: your-super-secure-secret-key-with-at-least-32-characters-for-production
+      JWT_EXPIRATION: 3600000
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+    networks:
+      - chat-app-network
+
+  api-gateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    container_name: chat-app-api-gateway
+    environment:
+      JWT_SECRET: your-super-secure-secret-key-with-at-least-32-characters-for-production
+      JWT_EXPIRATION: 3600000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-service
+    networks:
+      - chat-app-network
+
+volumes:
+  postgres_data:
+
+networks:
+  chat-app-network:
+    driver: bridge

@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    config:
+      enabled: false  # Disable config server
+    gateway:
+      routes:
+        # Example route to your auth service
+        - id: auth-service
+          uri: http://auth-service:8081  # Your auth service port or docker whatever u want
+          predicates:
+            - Path=/api/auth/**
+        # Add more routes for other services here
+        - id: user-service
+          uri: http://localhost:8082  # Example user service
+          predicates:
+            - Path=/api/users/**
+
+# JWT configuration (same as your auth service)
+jwt:
+  secret: ${JWT_SECRET:my-super-secret-key-that-is-at-least-32-characters-long-for-hmac-sha256}
+  expiration: ${JWT_EXPIRATION:3600000}
+
+# Logging
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    root: INFO
