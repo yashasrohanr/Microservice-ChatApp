@@ -46,7 +46,7 @@ public class JwtFilter extends OncePerRequestFilter {
                     new UsernamePasswordAuthenticationToken(
                             new User(username, "", Collections.emptyList()),
                             null,
-                            Collections.emptyList()
+                            Collections.emptyList()    // here could be set to add roles to the user
                     );
             authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

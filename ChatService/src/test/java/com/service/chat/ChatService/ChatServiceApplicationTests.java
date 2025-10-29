@@ -1,4 +1,4 @@
-package com.chatapp.ChatService;
+package com.service.chat.ChatService;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

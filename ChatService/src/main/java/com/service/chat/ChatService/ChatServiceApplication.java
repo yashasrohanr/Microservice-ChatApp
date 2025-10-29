@@ -1,4 +1,4 @@
-package com.chatapp.ChatService;
+package com.service.chat.ChatService;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
